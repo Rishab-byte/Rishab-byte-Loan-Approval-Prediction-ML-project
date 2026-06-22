@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction Research Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Loan Approval Prediction Using Random Forest</h1>
+            <p>Machine Learning Research Project</p>
+        </div>
+    </header>
+
+
+
+    <section class="container">
+        <h2>Project Overview</h2>
+
+        <div class="card">
+            <p>
+                This project focuses on predicting loan approval status using Machine Learning.
+                A Random Forest Classifier was trained using applicant financial information
+                such as Credit Score, Income, Employment Years, and Loan Amount.
+                The objective was to classify applications into Passed and Failed categories
+                while analyzing the most influential factors affecting approval decisions.
+            </p>
+        </div>
+    </section>
+
+
+    <section class="container">
+        <h2>Machine Learning Workflow</h2>
+    </section>
+
+    <div class="pipeline">
+
+        <div class="pipeline-step">
+            <span>500</span>
+            <p>Raw Data</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>30</span>
+            <p>Duplicates Removed</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>✓</span>
+            <p>Missing Values Filled</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>4</span>
+            <p>Features Selected</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>352</span>
+            <p>Training Data</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>118</span>
+            <p>Testing Data</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span>RF</span>
+            <p>Random Forest</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step result">
+            <span>93.22%</span>
+            <p>Accuracy</p>
+        </div>
+
+    </div>
+
+
+    <section class="container">
+
+        <h2> Dataset Information</h2>
+
+        <div class="info-grid">
+
+            <div class="card">
+                <h3>Dataset</h3>
+                <p>loan_approval_realistic_dataset</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Records</h3>
+                <p>500</p>
+            </div>
+
+            <div class="card">
+                <h3>After Cleaning</h3>
+                <p>470</p>
+            </div>
+
+            <div class="card">
+                <h3>Features</h3>
+                <p>4</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2> Data Cleaning Process</h2>
+
+        <ul class="steps">
+            <li>Removed duplicate records from the dataset.</li>
+            <li>Handled missing values using median imputation.</li>
+            <li>Filled missing Income values.</li>
+            <li>Filled missing Credit Score values.</li>
+            <li>Filled missing Loan Amount values.</li>
+            <li>Filled missing Employment Years values.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>Model Used</h2>
+
+        <div class="card">
+
+            <h3>Random Forest Classifier</h3>
+
+            <p>
+                Random Forest is an ensemble learning algorithm that combines multiple
+                decision trees to improve prediction accuracy and reduce overfitting.
+                Each tree contributes to the final prediction through majority voting,
+                making the model highly reliable and robust.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>Performance Metrics</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>Accuracy</h3>
+                <span>93.22%</span>
+            </div>
+
+            <div class="metric-card">
+                <h3>AUC Score</h3>
+                <span>0.995</span>
+            </div>
+
+            <div class="metric-card">
+                <h3>Training Split</h3>
+                <span>75%</span>
+            </div>
+
+            <div class="metric-card">
+                <h3>Testing Split</h3>
+                <span>25%</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>Confusion Matrix</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Actual \ Predicted</th>
+                    <th>Failed</th>
+                    <th>Passed</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Failed</td>
+                    <td>77</td>
+                    <td>2</td>
+                </tr>
+
+                <tr>
+                    <td>Passed</td>
+                    <td>6</td>
+                    <td>33</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <section class="container">
+
+        <h2>Classification Report</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1 Score</th>
+                    <th>Support</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Failed</td>
+                    <td>0.93</td>
+                    <td>0.97</td>
+                    <td>0.95</td>
+                    <td>79</td>
+                </tr>
+
+                <tr>
+                    <td>Passed</td>
+                    <td>0.94</td>
+                    <td>0.85</td>
+                    <td>0.89</td>
+                    <td>39</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+
+    <section class="container">
+
+        <h2>Feature Importance</h2>
+
+        <img class="graph" src="feature_importance.png" alt="Feature Importance Graph">
+
+        <div class="card">
+
+            <p><strong>Credit Score:</strong> 71.86%</p>
+            <p><strong>Income:</strong> 16.33%</p>
+            <p><strong>Employment Years:</strong> 9.23%</p>
+            <p><strong>Loan Amount:</strong> 2.58%</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>ROC Curve Analysis</h2>
+
+        <img class="graph" src="roc_curve.png" alt="ROC Curve">
+
+        <div class="card">
+
+            <p>
+                The ROC Curve evaluates the model's ability to distinguish
+                between Passed and Failed loan applications.
+                An AUC score of 0.995 demonstrates exceptional predictive
+                capability and near-perfect class separation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="container">
+
+        <h2>Project Outcome</h2>
+
+        <div class="conclusion-box">
+
+            <div class="outcome-score">
+                <h3>93.22%</h3>
+                <p>Model Accuracy</p>
+            </div>
+
+            <div class="outcome-text">
+
+                <h3>Key Findings</h3>
+
+                <ul>
+                    <li>Credit Score was the most influential feature in predicting loan approval.</li>
+                    <li>Random Forest achieved excellent classification performance.</li>
+                    <li>AUC Score of 0.995 indicates outstanding class separation.</li>
+                    <li>The model correctly classified the majority of loan applications.</li>
+                    <li>The complete workflow successfully transformed raw financial data into meaningful predictions.
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Machine Learning Research Project • Loan Approval Prediction Using Random Forest</p>
+    </footer>
+
+
+</body>
+
+</html>
